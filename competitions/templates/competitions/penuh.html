@@ -1,0 +1,12 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="container text-center mt-5">
+    <div class="alert alert-danger p-5 shadow">
+        <h1 class="display-1">⛔</h1>
+        <h2 class="fw-bold">Pendaftaran Ditutup</h2>
+        <p class="lead">Mohon maaf, kuota 32 tim sudah terpenuhi.</p>
+        <a href="{% url 'home' %}" class="btn btn-primary mt-3">Kembali ke Beranda</a>
+    </div>
+</div>
+{% endblock %}

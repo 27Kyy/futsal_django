@@ -1,0 +1,54 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="container-fluid p-0 mb-5">
+    <div class="position-relative overflow-hidden p-3 p-md-5 text-center bg-dark text-white" 
+         style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1518605348435-24b4550d53c7?q=80&w=2069&auto=format&fit=crop'); background-size: cover; background-position: center; border-radius: 0 0 50px 50px;">
+        
+        <div class="col-md-8 mx-auto my-5" data-aos="fade-up"> <h1 class="display-3 fw-bold mb-3">Raih Juara di <span class="text-primary">IFL 2026</span></h1>
+            <p class="lead mb-4 text-light opacity-75">Platform turnamen futsal modern. Pantau skor real-time, jadwal lengkap, dan statistik tim dalam satu genggaman.</p>
+            
+            <div class="d-flex justify-content-center gap-3">
+                <a href="{% url 'daftar_tim' %}" class="btn btn-primary btn-lg px-5 py-3 shadow-lg">Daftar Sekarang</a>
+                <a href="{% url 'jadwal' %}" class="btn btn-outline-light btn-lg px-5 py-3">Lihat Jadwal</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <div class="row g-4 text-center">
+        
+        <div class="col-md-4" data-aos="fade-right" data-aos-delay="100">
+            <div class="card h-100 p-4">
+                <div class="card-body">
+                    <div class="display-4 text-primary mb-3"><i class="bi bi-trophy-fill"></i></div>
+                    <h3 class="card-title fw-bold">Klasemen Live</h3>
+                    <p class="card-text text-muted">Update poin otomatis setelah pertandingan. Pantau posisi timmu di grup.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="card h-100 p-4 bg-primary text-white"> <div class="card-body">
+                    <div class="display-4 text-white mb-3"><i class="bi bi-calendar-check"></i></div>
+                    <h3 class="card-title fw-bold">Jadwal & Skor</h3>
+                    <p class="card-text text-white-50">Jadwal pertandingan lengkap dengan fitur Live Score real-time.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4" data-aos="fade-left" data-aos-delay="300">
+            <div class="card h-100 p-4">
+                <div class="card-body">
+                    <div class="display-4 text-warning mb-3"><i class="bi bi-bag-check-fill"></i></div>
+                    <h3 class="card-title fw-bold">Official Store</h3>
+                    <p class="card-text text-muted">Dapatkan merchandise resmi dan tiket pertandingan secara online.</p>
+                    <a href="{% url 'store_home' %}" class="stretched-link"></a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'store_home' %}">Store</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="card shadow-lg border-0">
+        <div class="card-body p-0">
+            <div class="row g-0">
+                <div class="col-md-5">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" class="img-fluid rounded-start h-100" style="object-fit: cover; min-height: 400px;" alt="...">
+                    {% else %}
+                        <div class="bg-secondary text-white d-flex align-items-center justify-content-center h-100 display-1">
+                            📷
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div class="col-md-7 p-5">
+                    <span class="badge bg-warning text-dark mb-2">{{ product.category.name }}</span>
+                    <h1 class="fw-bold mb-3">{{ product.name }}</h1>
+                    <h2 class="text-primary mb-4">Rp {{ product.price }}</h2>
+                    
+                    <p class="text-muted mb-4">{{ product.description }}</p>
+                    
+                    <hr>
+                    
+                    <div class="d-flex align-items-center mb-4">
+                        <span class="me-3">Stok Tersedia: <strong>{{ product.stock }}</strong></span>
+                    </div>
+
+                    <a href="https://wa.me/6282223863656?text=Halo Admin, saya ingin membeli *{{ product.name }}* seharga Rp {{ product.price }}. Apakah stok masih ada?" 
+                       class="btn btn-success btn-lg w-100" target="_blank">
+                        <i class="bi bi-whatsapp"></i> 🛒 Beli via WhatsApp
+                    </a>
+                    <small class="text-muted d-block text-center mt-2">*Anda akan diarahkan ke chat WhatsApp Admin</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

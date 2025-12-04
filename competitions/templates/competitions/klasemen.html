@@ -1,0 +1,55 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="text-center mb-5">Klasemen Fase Grup</h1>
+    
+    <div class="row">
+        {% for grup in data_per_grup %}
+        <div class="col-md-6 mb-4"> <div class="card shadow border-0">
+                <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 fw-bold">GRUP {{ grup.nama_grup }}</h5>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-striped table-hover mb-0" style="font-size: 0.9rem;">
+                        <thead class="bg-secondary text-white">
+                            <tr>
+                                <th>#</th>
+                                <th>Tim</th>
+                                <th>Main</th>
+                                <th>M</th>
+                                <th>S</th>
+                                <th>K</th>
+                                <th>SG</th>
+                                <th>Poin</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for baris in grup.data %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td class="fw-bold">
+                                    {% if baris.team.logo %}
+                                        <img src="{{ baris.team.logo.url }}" width="20" height="20">
+                                    {% endif %}
+                                    {{ baris.team.name }}
+                                </td>
+                                <td>{{ baris.played }}</td>
+                                <td>{{ baris.won }}</td>
+                                <td>{{ baris.drawn }}</td>
+                                <td>{{ baris.lost }}</td>
+                                <td>{{ baris.goal_difference }}</td>
+                                <td class="fw-bold bg-light">{{ baris.points }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="8" class="text-center text-muted">Belum ada data grup ini.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

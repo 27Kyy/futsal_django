@@ -1,0 +1,84 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row mb-4 justify-content-center">
+        <div class="col-md-6">
+            <form method="get" action="">
+                <div class="input-group">
+                    <input type="text" name="q" class="form-control" placeholder="Cari nama tim..." value="{{ query|default:'' }}">
+                    <button class="btn btn-primary" type="submit">🔍 Cari</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <h2 class="text-center mb-4">Jadwal & Hasil Pertandingan</h2>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">📅 Akan Datang / Live</h5>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        {% for match in upcoming %}
+                    <li class="list-group-item border-0 mb-3 shadow-sm rounded-3 py-3" data-aos="fade-up">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <div class="text-center me-3 bg-light rounded p-2 border">
+                                    <div class="fw-bold text-danger">{{ match.match_time|date:"d" }}</div>
+                                    <div class="small text-uppercase">{{ match.match_time|date:"M" }}</div>
+                                </div>
+                                
+                                <div>
+                                    <span class="badge bg-primary bg-opacity-10 text-primary mb-1">Grup {{ match.home_team.group }}</span>
+                                    <div class="fw-bold fs-5">
+                                        {{ match.home_team.name }} <span class="text-muted mx-1">vs</span> {{ match.away_team.name }}
+                                    </div>
+                                    <small class="text-muted"><i class="bi bi-clock"></i> {{ match.match_time|date:"H:i" }} WIB</small>
+                                </div>
+                            </div>
+                            
+                            <a href="{% url 'match_detail' match.id %}" class="btn btn-sm btn-outline-primary rounded-pill px-4">
+                                Details
+                            </a>
+                        </div>
+                    </li>
+                    {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">✅ Hasil Pertandingan</h5>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        {% for match in completed %}
+                        <li class="list-group-item">
+                            <div class="row text-center align-items-center">
+                                <div class="col-4 text-end fw-bold">{{ match.home_team.name }}</div>
+                                <div class="col-4">
+                                    <span class="badge bg-dark fs-6">{{ match.home_score }} - {{ match.away_score }}</span>
+                                </div>
+                                <div class="col-4 text-start fw-bold">{{ match.away_team.name }}</div>
+                            </div>
+                            <a href="{% url 'match_detail' match.id %}" class="btn btn-sm btn-primary">Lihat Skor</a>
+                            <small class="text-muted d-block text-center mt-1">
+                                {{ match.match_time|date:"d M Y" }}
+                            </small>
+                        </li>
+                        {% empty %}
+                        <li class="list-group-item text-center text-muted">Belum ada pertandingan selesai.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+# .gitignore
+
+# Folder Virtual Environment (JANGAN DIUPLOAD)
+env/
+venv/
+
+# File Database Lokal (Biasanya tidak diupload agar tidak menimpa db server)
+db.sqlite3
+
+# Folder Cache Python
+__pycache__/
+*.pyc
+
+# Folder Media (Opsional: Kalau mau upload gambar dummy boleh dihapus baris ini)
+# media/

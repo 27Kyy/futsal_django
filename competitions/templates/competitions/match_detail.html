@@ -1,0 +1,79 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    
+    <a href="{% url 'jadwal' %}" class="btn btn-outline-secondary mb-4">&larr; Kembali ke Jadwal</a>
+
+    <div class="card shadow border-0">
+        <div class="card-header bg-dark text-white text-center py-3">
+            <h4 class="mb-0" id="match-status">{{ match.get_status_display }}</h4>
+            <small class="text-muted-light">{{ match.match_time|date:"d M Y, H:i" }} WIB</small>
+        </div>
+        
+        <div class="card-body text-center py-5">
+            <div class="row align-items-center">
+                
+                <div class="col-md-4">
+                    {% if match.home_team.logo %}
+                        <img src="{{ match.home_team.logo.url }}" alt="Logo" height="100" class="mb-3">
+                    {% else %}
+                        <div class="display-1">🏠</div>
+                    {% endif %}
+                    <h2 class="fw-bold">{{ match.home_team.name }}</h2>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="display-1 fw-bold">
+                        <span id="score-home">{{ match.home_score }}</span>
+                        <span class="text-muted mx-2">:</span>
+                        <span id="score-away">{{ match.away_score }}</span>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    {% if match.away_team.logo %}
+                        <img src="{{ match.away_team.logo.url }}" alt="Logo" height="100" class="mb-3">
+                    {% else %}
+                        <div class="display-1">✈️</div>
+                    {% endif %}
+                    <h2 class="fw-bold">{{ match.away_team.name }}</h2>
+                </div>
+
+            </div>
+        </div>
+        
+        <div class="card-footer text-center text-muted">
+            Stadion/Venue: {{ match.tournament.name }} </div>
+    </div>
+</div>
+
+<script>
+    const matchId = "{{ match.id }}";
+    const statusElement = document.getElementById('match-status');
+
+    function updateScore() {
+        // Panggil API yang tadi kita buat
+        fetch(`/kompetisi/api/match/${matchId}/`)
+            .then(response => response.json())
+            .then(data => {
+                // Update angka skor di HTML
+                document.getElementById('score-home').innerText = data.home_score;
+                document.getElementById('score-away').innerText = data.away_score;
+                statusElement.innerText = data.status_display;
+
+                // Animasi sederhana jika status LIVE
+                if(data.status === 'live'){
+                    statusElement.classList.add('text-danger');
+                    statusElement.innerText = "🔴 LIVE " + data.status_display;
+                } else {
+                    statusElement.classList.remove('text-danger');
+                }
+            })
+            .catch(error => console.error('Error fetching score:', error));
+    }
+
+    // Jalankan fungsi updateScore setiap 3 detik (3000 milidetik)
+    setInterval(updateScore, 3000);
+</script>
+{% endblock %}
